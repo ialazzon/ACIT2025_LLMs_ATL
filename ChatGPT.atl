@@ -1,0 +1,50 @@
+module ChatGPT;
+
+-- @path Families=/Families2PersonsATL/Families.ecore
+-- @path Persons=/Families2PersonsATL/Persons.ecore
+
+create OUT: Persons from IN: Families;
+
+-- Helper: find the Family a Member belongs to
+helper context Families!Member def: family() : Families!Family =
+  if not self.familyFather.oclIsUndefined() then
+    self.familyFather
+  else
+    if not self.familyMother.oclIsUndefined() then
+      self.familyMother
+    else
+      if not self.familySon.oclIsUndefined() then
+        self.familySon
+      else
+        self.familyDaughter
+      endif
+    endif
+  endif;
+
+-- Helper: convenience for full name
+helper context Families!Member def: fullName() : String =
+  self.firstName + ' ' + self.family().lastName;
+
+-- Helper: determine sex from role
+helper context Families!Member def: isFemale() : Boolean =
+  (not self.familyMother.oclIsUndefined()) or (not self.familyDaughter.oclIsUndefined());
+
+
+rule Member2Male {
+  from
+    m : Families!Member (m.isFemale() = false)
+  to
+    p : Persons!Male (
+      fullName <- m.fullName()
+    )
+}
+
+
+rule Member2Female {
+  from
+    m : Families!Member (m.isFemale() = true)
+  to
+    p : Persons!Female (
+      fullName <- m.fullName()
+    )
+}

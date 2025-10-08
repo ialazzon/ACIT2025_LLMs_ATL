@@ -1,0 +1,55 @@
+module Claude;
+
+-- @path Families=/Families2PersonsATL/Families.ecore
+-- @path Persons=/Families2PersonsATL/Persons.ecore
+
+create OUT: Persons from IN: Families;
+
+-- Transform father to Male
+rule Father2Male {
+    from
+        m : Families!Member (
+            not m.familyFather.oclIsUndefined()
+        )
+    to
+        p : Persons!Male (
+            fullName <- m.familyFather.lastName + ', ' + m.firstName
+        )
+}
+
+-- Transform mother to Female
+rule Mother2Female {
+    from
+        m : Families!Member (
+            not m.familyMother.oclIsUndefined()
+        )
+    to
+        p : Persons!Female (
+            fullName <- m.familyMother.lastName + ', ' + m.firstName
+        )
+}
+
+-- Transform son to Male
+rule Son2Male {
+    from
+        m : Families!Member (
+            not m.familySon.oclIsUndefined()
+        )
+    to
+        p : Persons!Male (
+            fullName <- m.familySon.lastName + ', ' + m.firstName
+        )
+}
+
+-- Transform daughter to Female
+rule Daughter2Female {
+    from
+        m : Families!Member (
+            not m.familyDaughter.oclIsUndefined()
+        )
+    to
+        p : Persons!Female (
+            fullName <- m.familyDaughter.lastName + ', ' + m.firstName
+        )
+}
+

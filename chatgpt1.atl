@@ -1,0 +1,67 @@
+module chatgpt1;
+
+-- @path Families=/Families2PersonsATL/Families.ecore
+-- @path Persons=/Families2PersonsATL/Persons.ecore
+
+
+create OUT: Persons from IN: Families;
+
+-- Helper to determine if a member is female based on their position in the family
+helper context Families!Member def: isFemale() : Boolean =
+	not self.familyMother.oclIsUndefined() or 
+	not self.familyDaughter.oclIsUndefined();
+
+-- Helper to get the full name (firstName + lastName from family)
+helper context Families!Member def: getFullName() : String =
+	let family : Families!Family = 
+		if not self.familyFather.oclIsUndefined() then
+			self.familyFather
+		else if not self.familyMother.oclIsUndefined() then
+			self.familyMother
+		else if not self.familySon.oclIsUndefined() then
+			self.familySon
+		else
+			self.familyDaughter
+		endif endif endif
+	in
+		self.firstName + ' ' + family.lastName;
+
+-- Transform fathers to Male persons
+rule Father2Male {
+	from
+		m : Families!Member (not m.familyFather.oclIsUndefined())
+	to
+		p : Persons!Male (
+			fullName <- m.getFullName()
+		)
+}
+
+-- Transform mothers to Female persons
+rule Mother2Female {
+	from
+		m : Families!Member (not m.familyMother.oclIsUndefined())
+	to
+		p : Persons!Female (
+			fullName <- m.getFullName()
+		)
+}
+
+-- Transform sons to Male persons
+rule Son2Male {
+	from
+		m : Families!Member (not m.familySon.oclIsUndefined())
+	to
+		p : Persons!Male (
+			fullName <- m.getFullName()
+		)
+}
+
+-- Transform daughters to Female persons
+rule Daughter2Female {
+	from
+		m : Families!Member (not m.familyDaughter.oclIsUndefined())
+	to
+		p : Persons!Female (
+			fullName <- m.getFullName()
+		)
+}

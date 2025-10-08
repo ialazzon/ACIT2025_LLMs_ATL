@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:Persons="Persons">
+  <Persons:Male fullName="March, Jim"/>
+  <Persons:Male fullName="Sailor, Peter"/>
+  <Persons:Female fullName="March, Cindy"/>
+  <Persons:Female fullName="Sailor, Jackie"/>
+  <Persons:Male fullName="March, Brandon"/>
+  <Persons:Male fullName="Sailor, David"/>
+  <Persons:Male fullName="Sailor, Dylan"/>
+  <Persons:Female fullName="March, Brenda"/>
+  <Persons:Female fullName="Sailor, Kelly"/>
+</xmi:XMI>
